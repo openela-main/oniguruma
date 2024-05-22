@@ -1,6 +1,6 @@
 Name:		oniguruma
 Version:	6.8.2
-Release:	2.1%{?dist}
+Release:	3%{?dist}
 Summary:	Regular expressions library
 
 Group:		System Environment/Libraries
@@ -112,17 +112,17 @@ find $RPM_BUILD_ROOT -name '*.la' \
 %{_libdir}/pkgconfig/%{name}.pc	
 
 %changelog
-* Fri Jan 05 2024 Vitezslav Crhonek <vcrhonek@redhat.com> - 6.8.2-2.1
+* Thu Dec 21 2023 Vitezslav Crhonek <vcrhonek@redhat.com> - 6.8.2-3
 - Fix CVE-2019-13224
-  Resolves: RHEL-20648
+  Resolves: RHEL-6970
 - Fix CVE-2019-16163
-  Resolves: RHEL-20642
+  Resolves: RHEL-9506
 - Fix CVE-2019-19012
-  Resolves: RHEL-20636
+  Resolves: RHEL-9511
 - Fix CVE-2019-19203
-  Resolves: RHEL-20630
+  Resolves: RHEL-9510
 - Fix CVE-2019-19204
-  Resolves: RHEL-20624
+  Resolves: RHEL-9509
 
 * Fri Jun 26 2020 Jiri Kucera <jkucera@redhat.com> - 6.8.2-2
 - Fix CVE-2019-13225
