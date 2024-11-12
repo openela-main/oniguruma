@@ -1,0 +1,38 @@
+diff -up onig-6.9.6/src/regexec.c.orig onig-6.9.6/src/regexec.c
+--- onig-6.9.6/src/regexec.c.orig	2024-04-24 12:43:16.032613728 +0200
++++ onig-6.9.6/src/regexec.c	2024-04-24 12:51:00.913457138 +0200
+@@ -4418,6 +4418,7 @@ regset_search_body_position_lead(OnigReg
+ 
+   sr = (SearchRange* )xmalloc(sizeof(*sr) * n);
+   CHECK_NULL_RETURN_MEMERR(sr);
++  xmemset(sr, 0, sizeof(*sr) * n);
+ 
+   for (i = 0; i < n; i++) {
+     reg = set->rs[i].reg;
+diff -up onig-6.9.6/src/regparse.c.orig onig-6.9.6/src/regparse.c
+--- onig-6.9.6/src/regparse.c.orig	2020-09-21 15:35:53.000000000 +0200
++++ onig-6.9.6/src/regparse.c	2024-04-24 12:43:05.122593942 +0200
+@@ -4104,7 +4104,10 @@ and_cclass(CClassNode* dest, CClassNode*
+         pbuf = tbuf;
+       }
+     }
+-    if (r != 0) return r;
++    if (r != 0) {
++        bbuf_free(pbuf);
++        return r;
++    }
+ 
+     dest->mbuf = pbuf;
+     bbuf_free(buf1);
+@@ -4161,7 +4164,10 @@ or_cclass(CClassNode* dest, CClassNode*
+         pbuf = tbuf;
+       }
+     }
+-    if (r != 0) return r;
++    if (r != 0) {
++        bbuf_free(pbuf);
++        return r;
++    }
+ 
+     dest->mbuf = pbuf;
+     bbuf_free(buf1);

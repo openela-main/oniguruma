@@ -8,12 +8,13 @@
 
 Name:		oniguruma
 Version:	%{mainver}
-Release:	%{?prerelease:0.}%{fedorarel}%{?betaver:.%betaver}%{?dist}.5
+Release:	%{?prerelease:0.}%{fedorarel}%{?betaver:.%betaver}%{?dist}.6
 Summary:	Regular expressions library
 
 License:	BSD
 URL:		https://github.com/kkos/oniguruma/
 Source0:	https://github.com/kkos/oniguruma/releases/download/v%{mainver}%{?betaver:_%betaver}/onig-%{mainver}%{?betaver:-%betaver}.tar.gz
+Patch0:		onig-6.9.6-fix-memleaks-initialize-memory.patch
 
 BuildRequires:	make
 BuildRequires:	gcc
@@ -36,6 +37,7 @@ developing applications that use %{name}.
 
 %prep
 %setup -q -n onig-%{mainver}
+%autopatch -p1
 %{__sed} -i.multilib -e 's|-L@libdir@||' onig-config.in
 
 
@@ -101,6 +103,10 @@ find $RPM_BUILD_ROOT -name '*.la' \
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Tue Jun 11 2024 Vitezslav Crhonek <vcrhonek@redhat.com> - 6.9.6-1.6
+- Fix memory leaks, initialize memory
+  Resolves: RHEL-31794
+
 * Thu Dec 09 2021 Jiri Kucera <jkucera@redhat.com> - 6.9.6-1.5
 - Enable LTO
   Resolves: #1990100
